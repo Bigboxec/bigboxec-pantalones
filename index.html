@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigBoxEC | Pantalones Cargo & Baggy</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #05060a;
+      color: #f1f1f1;
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 1rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(5,6,10,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .logo span { color: #00ffa3; }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .nav-links a:hover { opacity: 1; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: .15s;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg,#00ffa3,#00e0ff);
+      color: #05060a;
+      box-shadow: 0 10px 25px rgba(0,255,163,0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 35px rgba(0,255,163,0.4);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero {
+      padding: 2.4rem 0 2rem;
+      background: radial-gradient(circle at top left,#1b2136 0,#05060a 55%);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .section {
+      padding: 2rem 0 1rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      opacity: 0.75;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* PRODUCTOS */
+    .products-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: radial-gradient(circle at top left, #181b2e, #05060a);
+      padding: 1.1rem;
+      border-radius: 1.3rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .product-top {
+      display: flex;
+      gap: 0.9rem;
+      align-items: stretch;
+    }
+
+    .product-image {
+      border-radius: 0.9rem;
+      background: #10131f;
+      border: 1px dashed rgba(255,255,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0.7rem;
+      display: block;
+    }
+
+    .product-content h3 {
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+
+    .product-tech {
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin-bottom: 0.2rem;
+    }
+
+    .product-text {
+      font-size: 0.84rem;
+      opacity: 0.8;
+    }
+
+    .product-meta {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      margin-top: 0.2rem;
+    }
+
+    .colors-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+      flex-wrap: wrap;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .black { background:#000; }
+    .beige { background:#d3b58a; }
+    .green { background:#384d34; }
+    .grey { background:#a0a0a0; }
+    .brown { background:#7a4f32; }
+    .navy { background:#1b2745; }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.3rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .price span {
+      font-size: 0.75rem;
+      opacity: 0.75;
+    }
+
+    /* CALCULADORA DE TALLA */
+    .size-card {
+      background: #10121a;
+      border-radius: 1rem;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 540px;
+    }
+
+    .size-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .size-row label {
+      font-size: 0.85rem;
+    }
+
+    .size-row input,
+    .size-row select {
+      background: #05060a;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f1f1;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .size-row input::placeholder {
+      color: rgba(241, 241, 241, 0.4);
+    }
+
+    .size-hint {
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+
+    .size-note {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      margin-top: 0.6rem;
+    }
+
+    #size-result {
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* PROCESO DE COMPRA */
+    .steps-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .step-card {
+      background:#10121a;
+      border-radius:1rem;
+      padding:0.9rem 1rem;
+      font-size:0.85rem;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .step-title {
+      font-weight:600;
+      margin-bottom:0.2rem;
+    }
+
+    .step-badge {
+      font-size:0.78rem;
+      opacity:0.7;
+    }
+
+    /* SECCIÓN PAGO */
+    .pay-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .pay-card {
+      background:#10121a;
+      border-radius:1rem;
+      padding:1rem 1.1rem;
+      border:1px solid rgba(255,255,255,0.08);
+      font-size:0.9rem;
+    }
+
+    .pay-title {
+      font-weight:600;
+      margin-bottom:0.4rem;
+      font-size:1rem;
+    }
+
+    .pay-tag {
+      display:inline-block;
+      font-size:0.75rem;
+      opacity:0.75;
+      padding:0.15rem 0.6rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.15);
+      margin-bottom:0.6rem;
+    }
+
+    .pay-row {
+      margin-bottom:0.3rem;
+    }
+
+    .pay-label {
+      font-size:0.78rem;
+      opacity:0.7;
+      text-transform:uppercase;
+      letter-spacing:0.04em;
+    }
+
+    .pay-data {
+      font-weight:600;
+    }
+
+    .pay-note {
+      font-size:0.8rem;
+      opacity:0.8;
+      margin-top:0.6rem;
+    }
+
+    /* FAQ / FOOTER */
+    .faq-block {
+      background:#10121a;
+      padding:1rem;
+      border-radius:1rem;
+      margin-bottom:1rem;
+      font-size:0.86rem;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      opacity: 0.8;
+      font-size:0.85rem;
+    }
+
+    /* DESKTOP / TABLET */
+    @media (min-width: 720px) {
+      .hero-grid { grid-template-columns: 1.2fr 1fr; }
+      .products-grid { grid-template-columns: repeat(3,1fr); }
+      .steps-grid { grid-template-columns: repeat(3,1fr); }
+      .pay-grid { grid-template-columns: 1.3fr 1fr; }
+    }
+
+    /* MOBILE OPTIMIZATION */
+    @media (max-width: 719px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        padding: 1.8rem 0 1.6rem;
+      }
+
+      .section {
+        padding: 1.6rem 0 0.8rem;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+      }
+
+      .product-top {
+        flex-direction: column;
+      }
+
+      .product-image {
+        width: 100% !important;
+        height: 220px !important;
+      }
+
+      .product-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .size-card,
+      .pay-card {
+        padding: 0.9rem;
+      }
+
+      .steps-grid,
+      .pay-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="logo">BigBox<span>EC</span></div>
+      <nav class="nav-links">
+        <a href="#productos">Modelos</a>
+        <a href="#talla">Talla</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#pago">Pagos</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <h1 style="font-size:2.2rem;margin-bottom:1rem">
+          Pantalones <span style="color:#00ffa3">Cargo & Baggy</span> BigBoxEC
+        </h1>
+        <p style="opacity:0.8;max-width:500px;">
+          Nike Cargo Black Ultimate, Pantalón Nike Baggy Deluxe y Pantalón Baggy Premium.  
+          Tallas <strong>30 al 44</strong> y <strong>envíos inmediatos</strong> a todo el país.
+        </p>
+
+        <div style="margin:1.2rem 0;">
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/593980423367?text=Hola%2C%20vengo%20de%20BigBoxEC.%20Quiero%20info%20de%20los%20pantalones%20(Nike%20Cargo%20Black%20Ultimate%2C%20Baggy%20Deluxe%20o%20Baggy%20Premium)%20tallas%2030%20al%2044."
+            target="_blank"
+          >
+            🔥 Comprar por WhatsApp
+          </a>
+        </div>
+
+        <p style="opacity:0.7;font-size:0.82rem;">
+          Atención rápida · Fotos reales · Envíos inmediatos
+        </p>
+      </div>
+
+      <div>
+        <p style="background:#10121a;padding:1rem;border-radius:1rem;opacity:0.9;font-size:0.9rem;">
+          ⭐ <strong>BigBoxEC</strong><br>
+          Pantalones con telas de alto desempeño, pensados para resistir el uso diario,
+          mantener el fit y que tu outfit se vea pro en cada salida.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="section">
+    <div class="container">
+      <h2 class="section-title">Modelos disponibles</h2>
+      <p class="section-subtitle">
+        Cambia el fit de tu outfit con telas y cortes pensados para verse bien en fotos y en vivo.
+      </p>
+
+      <div class="products-grid">
+
+        <!-- PRODUCTO 1: 1 FOTO -->
+        <article class="product-card">
+          <div class="product-top">
+
+            <div class="product-image" style="width:130px;height:150px;">
+              <img src="https://i.ibb.co/dsNZHJ81/IMG-9179.jpg"
+                   alt="Nike Cargo Black Ultimate BigBoxEC">
+            </div>
+
+            <div class="product-content">
+              <h3>Nike Cargo Black Ultimate</h3>
+              <p class="product-tech">
+                Tela táctica + gabardina reforzada: resistente, cómoda y con caída profesional.
+              </p>
+              <p class="product-text">
+                Corte cargo con estilo urbano, bolsillos funcionales y estructura sólida.
+                Perfecto para outfits con sneakers blancos o negros.
+              </p>
+
+              <p class="product-meta">
+                Tallas: 30 al 44 · Colores disponibles:
+              </p>
+
+              <div class="colors-row">
+                <span style="font-size:0.78rem;opacity:0.8;">Colores:</span>
+                <span class="color-dot black" title="Negro"></span>
+                <span class="color-dot green" title="Verde"></span>
+                <span class="color-dot beige" title="Beige"></span>
+                <span class="color-dot navy" title="Azul"></span>
+                <span class="color-dot grey" title="Gris"></span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="product-bottom">
+            <p class="price">$35 + $5 envío <span>(envío inmediato)</span></p>
+            <a class="btn btn-outline"
+              href="https://wa.me/593980423367?text=Hola%2C%20quiero%20Nike%20Cargo%20Black%20Ultimate%20talla%2030-44.%20%C2%BFCu%C3%A1les%20colores%20hay%3F"
+              target="_blank">Ver tallas</a>
+          </div>
+        </article>
+
+
+        <!-- PRODUCTO 2: 2 FOTOS -->
+        <article class="product-card">
+          <div class="product-top">
+
+            <div class="product-image" style="width:110px;height:130px;">
+              <img src="https://i.ibb.co/mZkvJmk/IMG-9181.jpg"
+                   alt="Pantalón Nike Baggy Deluxe frontal BigBoxEC">
+            </div>
+
+            <div class="product-image" style="width:110px;height:130px;">
+              <img src="https://i.ibb.co/C5VkBVG2/IMG-9182.jpg"
+                   alt="Pantalón Nike Baggy Deluxe detalle BigBoxEC">
+            </div>
+
+            <div class="product-content">
+              <h3>Pantalón Nike Baggy Deluxe</h3>
+              <p class="product-tech">
+                ComfortSoft 100% algodón premium: suave, respirable y con caída estética.
+              </p>
+              <p class="product-text">
+                Baggy old-money con vibra street. Ideal para fotos, reels y uso diario.
+              </p>
+
+              <p class="product-meta">Tallas: 30 al 44 · Colores:</p>
+
+              <div class="colors-row">
+                <span style="font-size:0.78rem;opacity:0.8;">Colores:</span>
+                <span class="color-dot black" title="Negro"></span>
+                <span class="color-dot grey" title="Gris"></span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="product-bottom">
+            <p class="price">$35 + $5 envío <span>(envío inmediato)</span></p>
+            <a class="btn btn-outline"
+              href="https://wa.me/593980423367?text=Hola%2C%20quiero%20Nike%20Baggy%20Deluxe%20talla%2030-44.%20%C2%BFTienen%20negro%20o%20gris%3F"
+              target="_blank">Pedir info</a>
+          </div>
+        </article>
+
+
+        <!-- PRODUCTO 3: 1 FOTO -->
+        <article class="product-card">
+          <div class="product-top">
+
+            <div class="product-image" style="width:130px;height:150px;">
+              <img src="https://i.ibb.co/S4Tcp2gV/IMG-9178.jpg"
+                   alt="Pantalón Baggy Premium BigBoxEC">
+            </div>
+
+            <div class="product-content">
+              <h3>Pantalón Baggy Premium</h3>
+              <p class="product-tech">
+                FlexFit (algodón + elastano): se adapta al movimiento sin perder la forma.
+              </p>
+              <p class="product-text">
+                Baggy street elegante con caída limpia. Ideal para outfits minimalistas y fotos “clean”.
+              </p>
+
+              <p class="product-meta">Tallas: 30 al 44 · Colores:</p>
+
+              <div class="colors-row">
+                <span style="font-size:0.78rem;opacity:0.8;">Colores:</span>
+                <span class="color-dot black" title="Negro"></span>
+                <span class="color-dot brown" title="Café"></span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="product-bottom">
+            <p class="price">$35 + $5 envío <span>(envío inmediato)</span></p>
+            <a class="btn btn-outline"
+              href="https://wa.me/593980423367?text=Hola%2C%20quiero%20Baggy%20Premium%20talla%2030-44.%20%C2%BFFull%20negro%20o%20caf%C3%A9%3F"
+              target="_blank">Lo quiero</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CALCULADORA DE TALLA -->
+  <section id="talla" class="section">
+    <div class="container">
+      <h2 class="section-title">Calcula tu talla</h2>
+      <p class="section-subtitle">
+        Ingresa tu medida de cintura y cómo te gusta el fit. Te recomendamos la talla ideal
+        para nuestros pantalones de BigBoxEC.
+      </p>
+
+      <div class="size-card">
+        <div class="size-row">
+          <label for="cinturaCm">Cintura en centímetros *</label>
+          <input
+            id="cinturaCm"
+            type="number"
+            min="60"
+            max="140"
+            placeholder="Ejemplo: 82"
+          />
+          <p class="size-hint">
+            Mide tu cintura con una cinta métrica, a la altura donde usas el pantalón.
+          </p>
+        </div>
+
+        <div class="size-row">
+          <label for="fit">¿Cómo te gusta el fit?</label>
+          <select id="fit">
+            <option value="normal">Normal (recomendado)</option>
+            <option value="ajustado">Más ajustado</option>
+            <option value="baggy">Más suelto / baggy</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" type="button" onclick="calcularTalla()">
+          🔍 Ver mi talla recomendada
+        </button>
+
+        <p id="size-result"></p>
+
+        <p class="size-note">
+          Esta guía es orientativa para nuestros modelos Nike Cargo Black Ultimate, Nike Baggy Deluxe
+          y Baggy Premium. Si quedas entre dos tallas, escríbenos al WhatsApp y te ayudamos a elegir.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROCESO DE COMPRA -->
+  <section id="proceso" class="section">
+    <div class="container">
+      <h2 class="section-title">Proceso de compra</h2>
+      <p class="section-subtitle">
+        Comprar en BigBoxEC es rápido y directo por WhatsApp. En cuanto confirmamos el pago, el envío es inmediato.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <p class="step-title">1. Elige tu modelo 👖</p>
+          <p class="step-badge">Nike Cargo Black Ultimate · Baggy Deluxe · Baggy Premium</p>
+          <p>Revisa modelo, talla (30 al 44) y color que te guste.</p>
+        </div>
+
+        <div class="step-card">
+          <p class="step-title">2. Escríbenos al WhatsApp 💬</p>
+          <p>Envíanos captura o nombre del modelo y tu talla. Te mandamos fotos reales y confirmamos stock.</p>
+        </div>
+
+        <div class="step-card">
+          <p class="step-title">3. Pago & envío 🚚</p>
+          <p>Realizas el pago y, una vez validado, el envío se genera <strong>de inmediato</strong>.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:1.2rem;">
+        <a
+          class="btn btn-primary"
+          href="https://wa.me/593980423367?text=Hola%2C%20quiero%20comprar%20un%20pantal%C3%B3n%20de%20BigBoxEC.%20Ya%20eleg%C3%AD%20modelo%20y%20talla."
+          target="_blank"
+        >
+          Empezar compra por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DATOS DE PAGO -->
+  <section id="pago" class="section">
+    <div class="container">
+      <h2 class="section-title">Datos para realizar el pago</h2>
+      <p class="section-subtitle">
+        Realiza tu pago con total seguridad. Luego envíanos el comprobante por WhatsApp
+        junto con tus datos de envío y el producto seleccionado.
+      </p>
+
+      <div class="pay-grid">
+
+        <!-- TARJETA DATOS BANCARIOS -->
+        <div class="pay-card">
+          <p class="pay-title">💳 Datos bancarios (Transferencia / Depósito)</p>
+          <span class="pay-tag">Paso 3 · Realiza tu pago</span>
+
+          <div class="pay-row">
+            <div class="pay-label">Titular de la cuenta</div>
+            <div class="pay-data">NAYELI SABRINA POZO DOMÍNGUEZ</div>
+          </div>
+
+          <div class="pay-row">
+            <div class="pay-label">Cédula</div>
+            <div class="pay-data">0957869761</div>
+          </div>
+
+          <div class="pay-row">
+            <div class="pay-label">RUC</div>
+            <div class="pay-data">0957869761001</div>
+          </div>
+
+          <div class="pay-row">
+            <div class="pay-label">Banco</div>
+            <div class="pay-data">Banco Pichincha</div>
+          </div>
+
+          <div class="pay-row">
+            <div class="pay-label">Tipo de cuenta</div>
+            <div class="pay-data">Cuenta de ahorros</div>
+          </div>
+
+          <div class="pay-row">
+            <div class="pay-label">Número de cuenta</div>
+            <div class="pay-data">2209750683</div>
+          </div>
+
+          <p class="pay-note">
+            💰 Monto por unidad: <strong>$35 + $5 envío</strong>.<br>
+            Si llevas más unidades, el total se confirma por WhatsApp.
+          </p>
+
+          <p class="pay-note" style="margin-top:1rem;opacity:0.7;">
+            🔐 <strong>Modo confianza:</strong><br>
+            Nunca pedimos claves, códigos, tokens ni accesos bancarios.  
+            Solo transferencia o depósito directo a este número de cuenta.
+          </p>
+        </div>
+
+
+        <!-- TARJETA INSTRUCCIONES -->
+        <div class="pay-card">
+          <p class="pay-title">📩 Después de realizar el pago</p>
+
+          <p style="font-size:0.85rem;opacity:0.9;">
+            Una vez hecho el pago, envíanos al <strong>WhatsApp 0980423367</strong>:
+          </p>
+
+          <ul style="font-size:0.85rem;opacity:0.9;line-height:1.6;margin-top:0.4rem;margin-left:1rem;">
+            <li>📸 El comprobante de pago</li>
+            <li>👕 Producto y talla seleccionada</li>
+            <li>📝 Nombre y apellidos completos</li>
+            <li>🪪 Cédula</li>
+            <li>📍 Ciudad</li>
+            <li>📞 Número de WhatsApp</li>
+            <li>🏠 Dirección exacta para el envío</li>
+          </ul>
+
+          <p class="pay-note" style="margin-top:0.8rem;">
+            Con estos datos generamos automáticamente tu guía.  
+            El envío se procesa <strong>de inmediato</strong> una vez validado el pago.
+          </p>
+
+          <div style="margin-top:1rem;">
+            <a
+              class="btn btn-primary"
+              href="https://wa.me/593980423367?text=Hola,%20ya%20realic%C3%A9%20el%20pago.%20Adjunto%20el%20comprobante.%20Mis%20datos%20son:%0A%0A-%20Nombre%20y%20apellido:%20%0A-%20C%C3%A9dula:%20%0A-%20Ciudad:%20%0A-%20Direcci%C3%B3n:%20%0A-%20WhatsApp:%20%0A-%20Producto%20y%20talla:%20"
+              target="_blank"
+            >
+              Enviar comprobante y mis datos por WhatsApp
+            </a>
+          </div>
+
+          <p class="pay-note" style="margin-top:0.8rem;">
+            📦 Validado el pago, tu pedido entra a despacho inmediato.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+
+      <div class="faq-block">
+        <strong>📏 ¿Qué talla pido?</strong><br>
+        Trabajamos desde talla <strong>30 al 44</strong>.  
+        Puedes usar la calculadora de tallas de esta página y,
+        si tienes dudas, nos escribes por WhatsApp.
+      </div>
+
+      <div class="faq-block">
+        <strong>🚚 ¿Envían a provincia?</strong><br>
+        Sí, enviamos a todo el país. Una vez que se valida el pago, tu envío se genera
+        <strong>de inmediato</strong>.
+      </div>
+
+      <div class="faq-block">
+        <strong>💳 ¿Qué métodos de pago aceptan?</strong><br>
+        Transferencia, depósito y opciones según tu ciudad.  
+        Todo se coordina directo por WhatsApp para mayor confianza.
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <p>© 2025 BigBoxEC · Pantalones Cargo & Baggy</p>
+    <p>WhatsApp: <strong>0980423367</strong></p>
+  </footer>
+
+
+  <!-- SCRIPT: CALCULADORA DE TALLA -->
+  <script>
+    function calcularTalla() {
+      const cinturaInput = document.getElementById("cinturaCm");
+      const fitSelect = document.getElementById("fit");
+      const resultEl = document.getElementById("size-result");
+
+      const cintura = parseFloat(cinturaInput.value);
+      const fit = fitSelect.value;
+
+      if (isNaN(cintura) || cintura < 60 || cintura > 140) {
+        resultEl.textContent = "Ingresa una medida de cintura válida (entre 60 y 140 cm).";
+        resultEl.style.color = "#ffb3b3";
+        return;
+      }
+
+      const tallas = [
+        { numero: 30, letra: "S",   min: 73, max: 78 },
+        { numero: 32, letra: "M",   min: 79, max: 83 },
+        { numero: 34, letra: "L",   min: 84, max: 88 },
+        { numero: 36, letra: "XL",  min: 89, max: 93 },
+        { numero: 38, letra: "XXL", min: 94, max: 100 },
+        { numero: 40, letra: "3XL", min: 101, max: 106 },
+        { numero: 42, letra: "4XL", min: 107, max: 112 },
+        { numero: 44, letra: "5XL", min: 113, max: 120 }
+      ];
+
+      let baseIndex = tallas.findIndex(t => cintura >= t.min && cintura <= t.max);
+
+      if (baseIndex === -1) {
+        if (cintura < tallas[0].min) {
+          baseIndex = 0;
+        } else {
+          baseIndex = tallas.length - 1;
+        }
+      }
+
+      let finalIndex = baseIndex;
+
+      if (fit === "ajustado" && finalIndex > 0) {
+        finalIndex -= 1;
+      } else if (fit === "baggy" && finalIndex < tallas.length - 1) {
+        finalIndex += 1;
+      }
+
+      const tallaBase = tallas[baseIndex];
+      const tallaFinal = tallas[finalIndex];
+
+      let mensaje = `Tu talla recomendada es <strong>${tallaFinal.numero}</strong> (${tallaFinal.letra}). `;
+      mensaje += `Esta talla corresponde aproximadamente a una cintura de <strong>${tallaFinal.min}–${tallaFinal.max} cm</strong>. `;
+
+      if (finalIndex !== baseIndex) {
+        if (fit === "ajustado") {
+          mensaje += `Te sugerimos bajar una talla porque elegiste un fit más ajustado. `;
+        } else if (fit === "baggy") {
+          mensaje += `Te sugerimos subir una talla porque elegiste un fit más suelto/baggy. `;
+        }
+      }
+
+      mensaje += `Si quedas entre dos tallas, podemos confirmarla por WhatsApp según el modelo que elijas.`;
+
+      resultEl.innerHTML = mensaje;
+      resultEl.style.color = "#d9fdd3";
+    }
+  </script>
+
+</body>
+</html>
